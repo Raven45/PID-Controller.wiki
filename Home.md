@@ -1,0 +1,21 @@
+The PID-Controller library is a library that implements a discreet-time PID (proportional-integral-derivative) controller. This particular controller draws its roots from a senior design project at Harding University in the 2015-2016 academic school year. While it was originally designed for the PIC32MX microcontroller, this library is meant for use with any platform that supports C++, specifically Arduino, Microchip PIC, ATMEGA, Atmel SAM, and Unix/Windows platforms. 
+
+
+## Resources
+
+* Introduction
+* Proportional Controller
+* Integral Controller
+* Derivative Controller
+* Clamp Filter
+* Dead Band Filter
+
+## Examples
+
+* Simple P Controller
+* PI Controller
+* PD Controller
+* PID Controller
+* PI Controller with Dead Band Filter
+* PID Controller with Clamp Filter
+
