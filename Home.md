@@ -4,6 +4,7 @@ The PID-Controller library is a library that implements a discreet-time PID (pro
 ## Resources
 
 * Introduction
+* Mathematical Theory
 * Proportional Controller
 * Integral Controller
 * Derivative Controller
