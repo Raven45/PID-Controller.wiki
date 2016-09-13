@@ -5,7 +5,7 @@ The output from the controller implemented by the PID-Controller library is a su
 
 ![](http://i.imgur.com/LH2eXib.png)
 
-#Integral Controller
+### Integral Controller
 
 The integral controller is estimated in discreet time using Simpson's 3/8th's rule. This is so the controller behaves more like a continuous time controller despite it being a discreet time controller. This design also allows future code expansions to incorporate non-linear errors in future versions.
 
@@ -13,11 +13,15 @@ The integral controller uses an anti-windup algorithm to curve the integral cont
 
 ![](http://i.imgur.com/4Rl1ALN.png)
 
-# Derivative Controller
+### Derivative Controller
 
 The derivative controller is a simple discreet time controller; it takes the instantaneous difference in errors and divides it by the change in time.
 
 ![](http://i.imgur.com/LrjZFIx.png)
+
+### Variables
+
+
 
 
 ## Fixed DeltaTime controller.
