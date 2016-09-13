@@ -7,6 +7,8 @@ The output from the controller implemented by the PID-Controller library is a su
 
 The integral controller is estimated in discreet time using Simpson's 3/8th's rule. This is so the controller behaves more like a continuous time controller despite it being a discreet time controller. This design also allows future code expansions to incorporate non-linear errors in future versions.
 
+The integral controller uses an anti-windup algorithm to curve the integral controller in the event of output saturation. Ks is the gain for a feedback loop that cancels out the Error input to the integral controller in event of saturation. A gain of zero disables the anti-windup algorithm and a gain of one turns off the integral controller in the event of saturation. The variable ShortComing is the difference between the ideal output and the actual output of the controller when the controller is saturated. It is zero when the controller is not in saturation.
+
 ![](http://i.imgur.com/4Rl1ALN.png)
 
 The derivative controller is a simple discreet time controller; it takes the instantaneous difference in errors and divides it by the change in time.
