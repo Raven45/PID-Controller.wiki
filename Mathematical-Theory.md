@@ -1,0 +1,9 @@
+A PID controller is simply a transfer function within the context of a larger control algorithm. The controller implemented by the PID-Controller library is a discreet time transfer function, meaning that time must be accounted for and tracked across the time that the controller is active. Typically this is done by a single, unsigned integer called "DeltaTime." Assuming that the PID controller is being updated on a regular basis, DeltaTime is the amount of time between updates. DeltaTime can be fixed or it can be variable, depending on the application and the method used to update the PID controller. 
+
+## Equations used
+
+## Fixed DeltaTime controller.
+A fixed DeltaTime controller is a PID controller implemented using this library of which the Update function is called on a regular and constant time interval (where DeltaTime is a constant). An example implementation of this type of controller is a MCU that calls the Update function through a timer ISR (Interrupt Service Routine). Another example is through the use of a timer event within an existing framework, such as the timer.tick event in the .Net framework. This method is typically used in order to guarantee a constant sample rate.
+
+## Variable DeltaTime controller.
+A variable DeltaTime controller is a PID controller implemented using this library of which the Update function is called within a loop that is running freely without any kind of throttle control; the update function is being called as fast as the system is able. This is common in MCU environments where the MCU is being dedicated to running the PID controller as part of some kind of larger system (a common example is a motor controller). 
