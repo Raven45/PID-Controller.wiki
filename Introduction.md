@@ -8,3 +8,8 @@ Since the CARE-Drone project, the PID-Controller has been redesigned and re-code
 * Integrated saturation filter for PID output.
 * Integrated deadband filter for PID input.
 * Can use custom C++ classes as the control input/output signals. 
+
+## Supported Environments
+* Microchip PIC32
+* Atmel SAM
+* Arduino
