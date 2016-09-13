@@ -1,6 +1,18 @@
 A PID controller is simply a transfer function within the context of a larger control algorithm. The controller implemented by the PID-Controller library is a discreet time transfer function, meaning that time must be accounted for and tracked across the time that the controller is active. Typically this is done by a single, unsigned integer called "DeltaTime." Assuming that the PID controller is being updated on a regular basis, DeltaTime is the amount of time between updates. DeltaTime can be fixed or it can be variable, depending on the application and the method used to update the PID controller. 
 
 ## Equations used
+The output from the controller implemented by the PID-Controller library is a superposition between the proportional, integral, and derivative controllers. Ymax and Ymin are the upper and lower limits of the saturation filter. Mathematically Ymax and Ymin are assumed to be infinity and negative infinity respectively if the saturation filter is turned off; however the actual code will ignore these values if the saturation filter is turned off.
+
+![](http://i.imgur.com/LH2eXib.png)
+
+The integral controller is estimated in discreet time using Simpson's 3/8th's rule. This is so the controller behaves more like a continuous time controller despite it being a discreet time controller. This design also allows future code expansions to incorporate non-linear errors in future versions.
+
+![](http://i.imgur.com/4Rl1ALN.png)
+
+The derivative controller is a simple discreet time controller; it takes the instantaneous difference in errors and divides it by the change in time.
+
+![](http://i.imgur.com/LrjZFIx.png)
+
 
 ## Fixed DeltaTime controller.
 A fixed DeltaTime controller is a PID controller implemented using this library of which the Update function is called on a regular and constant time interval (where DeltaTime is a constant). An example implementation of this type of controller is a MCU that calls the Update function through a timer ISR (Interrupt Service Routine). Another example is through the use of a timer event within an existing framework, such as the timer.tick event in the .Net framework. This method is typically used in order to guarantee a constant sample rate.
