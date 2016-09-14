@@ -10,6 +10,7 @@ The PID-Controller library is a library that implements a discreet-time PID (pro
 * Derivative Controller
 * Saturation Filter
 * Input Dead Band Filter
+* Output Dead Band Compensation
 
 ## Examples
 
