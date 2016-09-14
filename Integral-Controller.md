@@ -1,0 +1,1 @@
+The integral controller will respond to trends in the input error; errors accumulate over time and thus incite a stronger response from the controller over time. The output of the integral controller is proportional to both the error and the duration of the error. 
