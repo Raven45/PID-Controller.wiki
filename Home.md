@@ -8,8 +8,8 @@ The PID-Controller library is a library that implements a discreet-time PID (pro
 * [Proportional Controller](https://github.com/Raven45/PID-Controller/wiki/Proportional-Controller)
 * Integral Controller
 * Derivative Controller
-* Clamp Filter
-* Dead Band Filter
+* Saturation Filter
+* Input Dead Band Filter
 
 ## Examples
 
