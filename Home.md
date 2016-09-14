@@ -7,7 +7,7 @@ The PID-Controller library is a library that implements a discreet-time PID (pro
 * [Mathematical Theory](https://github.com/Raven45/PID-Controller/wiki/Mathematical-Theory)
 * [Proportional Controller](https://github.com/Raven45/PID-Controller/wiki/Proportional-Controller)
 * [Integral Controller](https://github.com/Raven45/PID-Controller/wiki/Integral-Controller)
-* Derivative Controller
+* [Derivative Controller](https://github.com/Raven45/PID-Controller/wiki/Derivative-Controller)
 * Saturation Filter
 * Input Dead Band Filter
 
