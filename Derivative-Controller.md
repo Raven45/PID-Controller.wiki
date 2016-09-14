@@ -1,0 +1,1 @@
+The derivative controller accounts for possible future values of the error, based on the current rate of change. 
