@@ -1,27 +1,63 @@
 The most simple controller is a simple proportional controller. 
 
-    #include "PID.hpp"
+    #include <iostream>					//standard template library.
+    #include <sstream>					//standard template library.
+    #include "File.h"					//CSV file definitions.
+    #include "PID.hpp"					//PID-Controller library.
+    #include "TransferFunction.hpp"				//Class for implementing the plant
+											//in discreet time.
+    
+    void main () {
 
-    int Main() {
+	std::vector<float> A;
+	std::vector<float> B;
+	A.push_back(0.0f);				//Define initial conditions for plant
+	B.push_back(0.0f);				//Define initial conditions for plant
+	A.push_back (0.0f);				//Define initial conditions for plant
+	B.push_back (0.0f);				//Define initial conditions for plant
+	TransferFunction <float> Plant(A,B);	        //Define the plant.
 
-        ControlLib::PID <int> P_Controller;
+	ControlLib::PID<float> Controller;		//Create controller instance.
+	Controller.SetKp (35.0f);			//Proportional gain.
+	Controller.SetKi (0.0f);			//Turn integral off.
+	Controller.SetKd (0.0f);			//Turn derivative off.
+	Controller.SetZeroPoint (0.0f);			//Define zero.
+	Controller.Initialize ();			//Initialize the controller.
 
-        P_Controller.SetP(50);           //Set gain to 50
-        P_Controller.SetI(0);            //Turn integral portion off
-        P_Controller.SetD(0);            //Turn derivative portion off
-        P_Controller.SetZeroPoint(0);    //Define zero.
-        P_Controller.DisableSaturationFilter();
-        
-        int SetPoint = 500;
+	CSV_File output;				//Define output.
+	output.CreateFile ("PID_Test_01.csv");	        //Create output file.
 
-        while (1) {
+	unsigned int DeltaTime = 100;			//Define constant time.
+	float SV = 0;					//Define set point.
+	float PV = 0;					//Define measured point.
+	float PID_Out = 0;
+	float Kv = 954.93f;
 
-            int MeasuredPoint = GetSensor();
-            int Error = SetPoint - MeasuredPoint;
-            int ControlSignal = P_Controller.Update(Error, DeltaTime);
+	//Loop through fifty test values.
+	for (int i = 0; i < 50; i++) {
 
-            Plant.Update(ControlSignal);
-        }
+		std::vector<std::string> Line;
+		if (i == 10) {
+			//set to 3000 rpm
+			SV = 3000.0f;			//Sudden change in the set point.
+		}
 
-        return 0;
+		//Write setpoint to file.
+		Line.push_back (std::to_string (i));
+		Line.push_back (std::to_string (SV));
+
+		float Error = SV - PV; //in rpm
+		float ErrorVolts = Error / Kv;         //in volts
+
+		//Call to the PID controller.
+		PID_Out = Controller.Update (ErrorVolts, DeltaTime);
+
+		//Calculate output from the plant.
+		PV = 9.55f * Plant.Update (PID_Out, DeltaTime);
+
+		//Write output to file.
+		Line.push_back (std::to_string (PID_Out));
+		Line.push_back (std::to_string (PV));
+		output.WriteLine (Line);
+	}
     }
