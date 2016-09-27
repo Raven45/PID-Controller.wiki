@@ -1,6 +1,6 @@
 The next example is the rare PD controller, a species rarer than Hen's teeth but occasionally useful. In this example, the proportional gain has been dramatically increased and a strong derivative action was introduced in order to implement an aggressive controller.
 
-![](http://i.imgur.com/7ceKALS.png)
+![](http://i.imgur.com/Ao6JK1g.png)
 
 Only Source.cpp contains the actual example. Supporting h files are found [here.](https://github.com/Raven45/PID-Controller/wiki/Example:-P-Controller)
 
