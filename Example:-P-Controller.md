@@ -1,4 +1,6 @@
-The most simple controller is a simple proportional controller. In this example, a large dc motor is represented using a difference equation. The motor is driven by a PID controller configured for proportional only control. The saturation filter is disabled, which means the PID controller will output an unrealistic output. However, this is allowed in this example in order to show the effects of the proportional controller.
+The most simple controller is a simple proportional controller. In this example, a 955 Kv, brushed direct current motor with a significant amount of intertia is represented using a difference equation. The motor is driven by a PID controller configured for proportional only control. The saturation filter is disabled, which means the PID controller will output an unrealistic output. However, this is allowed in this example in order to show the effects of the proportional controller.
+
+The motor in this example is driven to a set point of 3,000 rpm. The PID controller is a voltage device, meaning that it takes an error in volts and calculates a control signal in volts. The error has to be converted from rpms to volts before being fed to the PID controller.
 
 Only Source.cpp contains the actual example. Supporting h files, with the exception of the PID.hpp file, has been included below in order facilitate a complete understanding of the example.
 
