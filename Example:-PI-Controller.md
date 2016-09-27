@@ -1,6 +1,6 @@
 The next step up from a proportional only controller is the legendary PI controller (we say legendary, because this is the most common controller according to our research and experience). This is identical to our previous example of a proportional only controller, with the exception that there is some integral gain introduced in order to demonstrate its use. 
 
-![](http://i.imgur.com/7ceKALS.png)
+![](http://i.imgur.com/Ao6JK1g.png)
 
 Only Source.cpp contains the actual example. Supporting h files are found [here.](https://github.com/Raven45/PID-Controller/wiki/Example:-P-Controller)
 
