@@ -1,6 +1,6 @@
 The most simple controller is a simple proportional controller. In this example, a large dc motor is represented using a difference equation. The motor is driven by a PID controller configured for proportional only control. The saturation filter is disabled, which means the PID controller will output an unrealistic output. However, this is allowed in this example in order to show the effects of the proportional controller.
 
-Supporting h files, with the exception of the PID.hpp file, has been included below in order facilitate a complete understanding of the example.
+Only Source.cpp contains the actual example. Supporting h files, with the exception of the PID.hpp file, has been included below in order facilitate a complete understanding of the example.
 
 
 ### Source.cpp
