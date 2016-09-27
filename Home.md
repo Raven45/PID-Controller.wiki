@@ -13,7 +13,7 @@ The PID-Controller library is a library that implements a discreet-time PID (pro
 
 ## Examples
 
-* Simple P Controller
+* [Simple P Controller](https://github.com/Raven45/PID-Controller/wiki/Example:-P-Controller)
 * PI Controller
 * PD Controller
 * PID Controller
