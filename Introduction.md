@@ -12,3 +12,5 @@ Since the CARE-Drone project, the PID-Controller has been redesigned and re-code
 * Microchip PIC32
 * Atmel SAM
 * Arduino
+* Windows (through Visual Studio)
+* Unix/Linux (through gmake)
