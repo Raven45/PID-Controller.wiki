@@ -6,7 +6,6 @@ Since the CARE-Drone project, the PID-Controller has been redesigned and re-code
 * Fully configurable proportional, integral, and derivative controllers.
 * Fully configurable anti-windup algorithm with dedicated feedback gain (Ks).
 * Integrated saturation filter for PID output.
-* Integrated deadband filter for PID input.
 * Can use custom C++ classes as the control input/output signals. 
 
 ## Supported Environments
