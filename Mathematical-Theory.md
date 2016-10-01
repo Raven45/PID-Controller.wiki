@@ -11,7 +11,7 @@ The integral controller is estimated in discreet time using Simpson's 3/8th's ru
 
 The integral controller uses an anti-windup algorithm to curve the integral controller in the event of output saturation. Ks is the gain for a feedback loop that cancels out the Error input to the integral controller in event of saturation. A gain of zero disables the anti-windup algorithm and a gain of one turns off the integral controller in the event of saturation. The variable ShortComing is the difference between the ideal output and the actual output of the controller when the controller is saturated. It is zero when the controller is not in saturation.
 
-![](http://i.imgur.com/4Rl1ALN.png)
+![](http://i.imgur.com/dFWIver.png)
 
 ### Derivative Controller
 
