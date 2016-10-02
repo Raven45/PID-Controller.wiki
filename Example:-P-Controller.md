@@ -29,8 +29,8 @@ Only Source.cpp contains the actual example. Supporting h files, with the except
 		Controller.SetKp (35.0f);				//Proportional gain.
 		Controller.SetKi (0.0f);				//Turn integral off.
 		Controller.SetKd (0.0f);				//Turn derivative off.
-		Controller.SetZeroPoint (0.0f);			//Define zero.
-		Controller.Initialize ();				//Initialize the controller.
+		Controller.SetZeroPoint (0.0f);			//Define zero. This is required.
+		Controller.Initialize ();				//Initialize the controller. This is required.
 
 		CSV_File output;						//Define output.
 		output.CreateFile ("PID_Test_01.csv");	//Create output file.
