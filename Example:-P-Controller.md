@@ -6,6 +6,15 @@ The motor in this example is driven to a set point of 3,000 rpm. The PID control
 
 Only Source.cpp contains the actual example. Supporting h files, with the exception of the PID.hpp file, has been included below in order facilitate a complete understanding of the example.
 
+The controller is defined by the line "ControlLib::PID<float> Controller;." Here the class name is "PID" and the namespace is "ControlLib (ControlLib may see future expansions)." "PID" is a template class, which means that the data type used for both inputs and outputs can be customized to anything you wish. In this example, we use a float (floats not recommended on embedded systems not equipped with an FPU). the CARE-Drone project, of which this controller is derived from, used a four dimensional vector called a quaternion as the data type. 
+
+If you use a custom class, then it's required that the comparison operators be defined within that class, as the PID controller class relies on these operators.
+
+It is not required that you define the gains, but it is recommended. The gains have default values: 1 for Kp and 0 for all other gains.
+
+It is required that the SetZeroPoint function be called before calling the Initialize function. Let me repeat, **you must call SetZeroPoint before calling Initialize!** Not doing this will result in unexpected and undefined behavior. 
+
+In addition, the controller must be initialized before being used. This is done by calling Initialize.
 
 ### Source.cpp
 	#include <iostream>							//standard template library.
