@@ -12,7 +12,7 @@ If you use a custom class, then it's required that the comparison operators be d
 
 It is not required that you define the gains, but it is recommended. The gains have default values: 1 for Kp and 0 for all other gains.
 
-It is required that the SetZeroPoint function be called before calling the Initialize function. Let me repeat, **you must call SetZeroPoint before calling Initialize!** Not doing this will result in unexpected and undefined behavior. 
+It is required that the SetZeroPoint function be called before calling the Initialize function. Let me repeat, **you must call SetZeroPoint before calling Initialize!** Not doing this will result in unexpected and undefined behavior. The reason why this function exists is so that users can define what zero is for custom classes. For example, in the CARE-Drone project, the data type being used as the input/output signals was a quaternion (custom C++ class), and the zero point was defined as "[1, 0, 0, 0]."
 
 In addition, the controller must be initialized before being used. This is done by calling Initialize.
 
